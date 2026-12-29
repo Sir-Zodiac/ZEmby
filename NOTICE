@@ -1,0 +1,48 @@
+ZEmby
+Copyright (c) 2026 The ZEmby authors
+https://github.com/Sir-Zodiac/ZEmby
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details. You should have received a copy of the GNU General Public
+License along with this program (file LICENSE). If not, see <https://www.gnu.org/licenses/>.
+
+ADDITIONAL TERM according to section 7(b) of the GNU General Public License version 3:
+
+Anyone who conveys this program, a modified version of it or a work based on it must preserve the
+following attribution in the documentation and in the "About" information of the program (if the
+program has such information):
+
+    Based on ZEmby by the ZEmby authors
+    https://github.com/Sir-Zodiac/ZEmby
+
+This NOTICE file must be included with every copy that is conveyed.
+
+-------------------------------------------------------------------------------------------------------
+
+Third-party components
+
+stb_image (JPEG decoder) - src/stb_image.h
+by Sean Barrett and contributors. Public domain or MIT License, at your choice.
+https://github.com/nothings/stb
+The full license text is at the end of the file. One change, marked with "ZEmby": two unused functions
+that would need floating point libraries are excluded.
+
+JetBrains Mono (font of the modern surface) - fonts/jetbrains-mono-*.woff2
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+SIL Open Font License 1.1, see OFL-JetBrainsMono.txt
+
+Press Start 2P (font of the logo and the scroller) - fonts/press-start-2p-*.woff2
+Copyright 2012 The Press Start 2P Project Authors (cody@zone38.net), with Reserved Font Name "Press Start 2P"
+SIL Open Font License 1.1, see OFL-PressStart2P.txt
+
+The program contains bitmaps that tools/make_font.py has drawn from these fonts.
+
+Trademarks
+
+Emby is a trademark of its owner. This program is an unofficial client. It is not made, supported or approved by the
+makers of Emby and contains no parts of their software.

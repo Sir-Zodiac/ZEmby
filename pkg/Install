@@ -1,0 +1,184 @@
+; Installation script of ZEmby for the Installer of AmigaOS 3.2
+; Copyright (c) 2026 The ZEmby authors
+; SPDX-License-Identifier: GPL-3.0-or-later
+;
+; Asks for a directory, copies the program there and looks whether the programs that ZEmby needs for playing are there and
+; new enough. It copies nothing outside of its own drawer and changes no system file.
+;
+; The Installer wraps texts at about 50 letters and shows about 10 lines at once. "More" pages through the rest.
+
+(set #version "ZEMBY_VERSION")          ; filled in by package.py
+(set #here (pathonly @icon))            ; the drawer of this script
+(set @default-dest "SYS:Utilities")
+
+; ---- texts ----
+; One procedure for each language. To add one: copy the procedure P_ENGLISH, translate it, add its name to the choices below and
+; a line that calls it. The texts are stored as UTF-8 in the source tree; package.py turns them into Latin-1.
+
+(procedure P_ENGLISH
+    (set #t-where (cat "ZEmby " #version "\n\nWhere shall the drawer \"ZEmby\" be made?"))
+    (set #t-where-help (cat
+        "All files of ZEmby go into a drawer \"ZEmby\" of its own. Choose the directory for this drawer here. An older version "
+        "in it is replaced. The settings and downloaded files stay as they are.\n\n"))
+    (set #t-copy "Copying ZEmby ...")
+    (set #t-kinora-no (cat
+        "Kinora is not in SYS:Utilities/Kinora\n\nKinora plays the films. Version 0.3 or later is necessary:\n"
+        "https://github.com/rondoval/kinora\n\nIf it is somewhere else, set its path in ZEmby (menu Project / Settings)."))
+    (set #t-kinora-old "Kinora is too old: version ")
+    (set #t-demuxer-no (cat
+        "LIBS:demuxer.library is missing\n\nThis library is a part of Kinora. Without it, Kinora does not open any film. "
+        "Please install Kinora with its own installation program."))
+    (set #t-demuxer-old "LIBS:demuxer.library is too old: version ")
+    (set #t-kinora-new (cat
+        "\n\nKinora plays films from the server only from version 0.3 on. Please install Kinora 0.3 with its own installation "
+        "program and restart the Amiga after that:\nhttps://github.com/rondoval/kinora"))
+    (set #t-amissl-no "AmiSSL is missing")
+    (set #t-amissl-old "AmiSSL is too old: version ")
+    (set #t-amissl-new "\n\nKinora needs AmiSSL 6.1 or later for every film, ZEmby for https.\n\nAminet: util/libs/AmiSSL-v6-OS3.lha")
+    (set #t-ahi-no "AHI is missing")
+    (set #t-ahi-old "AHI is too old: version ")
+    (set #t-ahi-new "\n\nAHI 4 or later plays the music and the sound of the films.\n\nAminet: driver/audio/ahiusr_4.18.lha")
+    (set #t-zody (cat
+        "ZEmby was called Zody before.\n\nThe settings of Zody are taken over. The old program in SYS:Utilities/Zody is not "
+        "needed any more and can be deleted."))
+    (set #t-start "ZEmby is installed.\n\nStart it now?")
+    (set #t-start-help "ZEmby is in the chosen drawer and starts with a double click on its icon.")
+    (set #t-yes "Yes")
+    (set #t-no "No")
+    (set #t-system "ZEmby needs AmigaOS 3.2 or later.")
+)
+
+(procedure P_DEUTSCH
+    (set #t-where (cat "ZEmby " #version "\n\nWo soll die Schublade \"ZEmby\" angelegt werden?"))
+    (set #t-where-help (cat
+        "Alle Dateien von ZEmby kommen in eine eigene Schublade \"ZEmby\". Hier wird das Verzeichnis gewählt, in dem sie "
+        "angelegt wird. Eine ältere Version darin wird ersetzt, die Einstellungen und geladene Dateien bleiben erhalten.\n\n"))
+    (set #t-copy "ZEmby wird kopiert ...")
+    (set #t-kinora-no (cat
+        "Kinora fehlt in SYS:Utilities/Kinora\n\nKinora spielt die Filme ab. Nötig ist Version 0.3 oder neuer:\n"
+        "https://github.com/rondoval/kinora\n\nLiegt es woanders: den Pfad in ZEmby eintragen (Menü Projekt / Einstellungen)."))
+    (set #t-kinora-old "Kinora ist zu alt: Version ")
+    (set #t-demuxer-no (cat
+        "LIBS:demuxer.library fehlt\n\nDiese Bibliothek gehört zu Kinora, ohne sie öffnet Kinora keinen Film. "
+        "Bitte Kinora mit seinem eigenen Installationsprogramm installieren."))
+    (set #t-demuxer-old "LIBS:demuxer.library ist zu alt: Version ")
+    (set #t-kinora-new (cat
+        "\n\nErst ab Version 0.3 spielt Kinora Filme vom Server. Bitte Kinora 0.3 mit seinem eigenen "
+        "Installationsprogramm installieren und den Amiga danach neu starten:\nhttps://github.com/rondoval/kinora"))
+    (set #t-amissl-no "AmiSSL fehlt")
+    (set #t-amissl-old "AmiSSL ist zu alt: Version ")
+    (set #t-amissl-new "\n\nKinora braucht AmiSSL 6.1 oder neuer für jeden Film, ZEmby für https.\n\nAminet: util/libs/AmiSSL-v6-OS3.lha")
+    (set #t-ahi-no "AHI fehlt")
+    (set #t-ahi-old "AHI ist zu alt: Version ")
+    (set #t-ahi-new "\n\nAHI 4 oder neuer spielt die Musik und den Ton der Filme.\n\nAminet: driver/audio/ahiusr_4.18.lha")
+    (set #t-zody (cat
+        "ZEmby hieß früher Zody.\n\nDie Einstellungen von Zody werden übernommen. Das alte Programm in SYS:Utilities/Zody "
+        "wird nicht mehr gebraucht und kann gelöscht werden."))
+    (set #t-start "ZEmby ist installiert.\n\nSoll es jetzt gestartet werden?")
+    (set #t-start-help "ZEmby liegt in der gewählten Schublade und startet mit einem Doppelklick auf sein Icon.")
+    (set #t-yes "Ja")
+    (set #t-no "Nein")
+    (set #t-system "ZEmby braucht AmigaOS 3.2 oder neuer.")
+)
+
+; The language of the system is the default. For all other languages that is English. In the novice mode nobody is asked.
+(set #language 0)
+(if (= @language "deutsch") (set #language 1))
+(set #language
+    (askchoice
+        (prompt "ZEmby\n\nLanguage / Sprache")
+        (help @askchoice-help)
+        (choices "English" "Deutsch")
+        (default #language)
+    )
+)
+(P_ENGLISH)                             ; first, so that a text missing in another language appears in English
+(if (= #language 1) (P_DEUTSCH))
+
+; ---- helpers ----
+
+; A version as text. The Installer handles versions as one number: version * 65536 + revision.
+(procedure P_VERSION #v
+    (cat (/ #v 65536) "." (BITAND #v 65535))
+)
+
+; One hint, if a file is missing or older than #need. A file that does not tell its version (0) gets no hint: it may be new enough.
+(procedure P_CHECK #file #need #text-no #text-old #text-new
+    (if (exists #file (noreq))
+        (
+            (set #have (getversion #file))
+            (if (AND #have (< #have #need))
+                (message (cat #text-old (P_VERSION #have) #text-new) (all))
+            )
+        )
+        (message #text-no (all))
+    )
+)
+
+; ---- installation ----
+
+; version of the operating system: Workbench 47 belongs to AmigaOS 3.2
+(if (< (/ (getversion "workbench.library" (resident)) 65536) 47)
+    (abort #t-system)
+)
+
+(set #dest (tackon
+    (askdir
+        (prompt #t-where)
+        (help (cat #t-where-help @askdir-help))
+        (default @default-dest)
+        (newpath)
+    )
+    "ZEmby"))
+(set @default-dest #dest)
+
+(complete 10)
+(if (NOT (exists #dest (noreq))) (makedir #dest))
+; the icon of the drawer lies beside the drawer of this archive; an icon that is already there keeps its place
+(set #icon (cat #dest ".info"))
+(if (AND (NOT (exists #icon (noreq))) (exists (cat #here ".info") (noreq)))
+    (copyfiles
+        (prompt #t-copy)
+        (help @copyfiles-help)
+        (source (cat #here ".info"))
+        (dest (pathonly #dest))
+        (newname "ZEmby.info")
+        (nogauge)
+    )
+)
+; unpacked in the chosen directory: then everything is already in its place
+(if (<> (expandpath #here) (expandpath #dest))
+    (foreach #here "(ZEmby|ReadMe.txt|LICENSE|NOTICE|OFL-#?.txt)"
+        (if (< @each-type 0)            ; a file
+            (copyfiles
+                (prompt #t-copy)
+                (help @copyfiles-help)
+                (source (tackon #here @each-name))
+                (dest #dest)
+                (infos)
+                (optional "force" "askuser")
+            )
+        )
+    )
+)
+(complete 80)
+
+; ---- is everything there for playing? ----
+
+(set #have 0)
+(P_CHECK "SYS:Utilities/Kinora/Kinora" 3 #t-kinora-no #t-kinora-old #t-kinora-new)
+; its library matters only if Kinora itself is all right: installing a new Kinora brings a new library too
+(if (AND (exists "SYS:Utilities/Kinora/Kinora" (noreq)) (OR (= #have 0) (>= #have 3)))
+    (P_CHECK "LIBS:demuxer.library" 3 #t-demuxer-no #t-demuxer-old #t-kinora-new)
+)
+(P_CHECK "LIBS:amisslmaster.library" (+ (* 6 65536) 1) (cat #t-amissl-no #t-amissl-new) #t-amissl-old #t-amissl-new)
+(P_CHECK "DEVS:ahi.device" (* 4 65536) (cat #t-ahi-no #t-ahi-new) #t-ahi-old #t-ahi-new)
+(if (exists "SYS:Utilities/Zody/Zody" (noreq)) (message #t-zody (all)))
+(complete 100)
+
+; ---- the end ----
+
+(if (askbool (prompt #t-start) (help #t-start-help) (choices #t-yes #t-no) (default 1))
+    (run (cat "Run <NIL: >NIL: WBLoad \"" (tackon #dest "ZEmby") "\""))
+)
+(exit (quiet))

@@ -1,0 +1,9 @@
+bin/
+build/
+__pycache__/
+*.o
+*.lha
+src/lang_ids.h
+src/lang_data.h
+src/font_ids.h
+src/font_data.h

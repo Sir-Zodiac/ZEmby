@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.h linguist-language=C
+src/stb_image.h linguist-vendored
+*.png binary
+*.woff2 binary
