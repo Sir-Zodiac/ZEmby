@@ -17,10 +17,8 @@ Browse and play your [Emby](https://emby.media) library on the **Amiga** (AmigaO
 
 *The media in the screenshots are test files made for this project.*
 
-> Developed for an Amiga 1200 with PiStorm. So far tested with AmigaOS 3.2 in an emulated Amiga 1200
-> (AGA and graphics card) and Emby server 4.10.3. Kinora 0.3 was tested there only with films without a picture (sound, pause, jumps,
-> position), because its video decoder needs the hardware of a Raspberry Pi. Reports from real hardware are
-> [welcome](https://github.com/Sir-Zodiac/ZEmby/issues).
+> Developed for an Amiga with PiStorm. So far tested with AmigaOS 3.2 on a real Amiga 1200 with PiStorm/CM4 and on an emulated Amiga 1200
+> (AGA and graphics card) and Emby server 4.10.3.
 
 ZEmby is an unofficial client. It is not made, supported or approved by the makers of Emby.
 
@@ -46,25 +44,20 @@ ZEmby is an unofficial client. It is not made, supported or approved by the make
 
 ## Requirements
 
-| | |
-|---|---|
-| System | AmigaOS 3.2, 68020 or better, a few MB of fast RAM (modern surface: 32 MB recommended); graphics card recommended, AGA works |
-| Network | TCP/IP stack with `bsdsocket.library`, e.g. Roadshow; an Emby server |
-| Films | Kinora 0.3 or later (PiStorm with a Raspberry Pi 4 or CM4) or another player |
-| Music | AHI (Aminet: `driver/audio/ahiusr_4.18.lha`) |
-| Kinora, https | AmiSSL 6.1 or later (Aminet: `util/libs/AmiSSL-v6-OS3.lha`); Kinora needs it for every film, with http, too |
+* An EMby server 
+* AmigaOS 3.2, 68020 or better, a few MB of fast RAM (modern surface: 32 MB recommended); graphics card recommended, AGA works
+* TCP/IP stack with `bsdsocket.library`, e.g. Roadshow
+* Kinora 0.3 or later (PiStorm with a Raspberry Pi 4 or CM4) or another player
+* AHI for audio content (Aminet: `driver/audio/ahiusr_4.18.lha`)
+* AmiSSL 6.1 or later (Aminet: `util/libs/AmiSSL-v6-OS3.lha`)
 
 ## Installation
 
 1. Download the `.lha` archive from the [releases](https://github.com/Sir-Zodiac/ZEmby/releases) and unpack it.
-2. Double click the icon **Install**. It is a script for the Installer of AmigaOS 3.2, asks for the language and a directory
-   (usually `SYS:Utilities`) and says whether something is missing for playing.
+2. Double click the icon **Install**. It is a script for the Installer of AmigaOS 3.2, asks for the language and a directory and says whether something is missing for playing.
 3. Start ZEmby, enter the address of the server or click *Find server*, then user name and password.
 
-To remove it, delete the drawer `ZEmby` with its icon and `ENVARC:ZEmby`. Downloads are in this drawer, too, unless you have
-chosen another directory for them.
-
-Up to version 1.4.4 the program was called **Zody**. ZEmby takes over its settings; the drawer `SYS:Utilities/Zody` can be deleted.
+To remove it, delete the drawer `ZEmby` with its icon and `ENVARC:ZEmby`. Downloads are in this drawer, too, unless you have chosen another directory for them.
 
 ## Documentation
 
