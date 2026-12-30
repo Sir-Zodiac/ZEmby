@@ -105,7 +105,7 @@ the hard disk. All titles of an album or a season go into a drawer of their own.
 - As long as a file is not complete, its name ends with `.part`. Cancelled downloads are deleted and not resumed. Existing files
   are not overwritten. On disks that allow only 30 letters for a name, long names are shortened and get a part of their number on
   the server.
-- AmigaDOS cannot store files of 4 GB or more. The server must allow the user to download.
+- Most Amiga filesystems cannot store files of more than 2 or 4GB. The server must allow the user to download.
 
 ## Films with Kinora
 
